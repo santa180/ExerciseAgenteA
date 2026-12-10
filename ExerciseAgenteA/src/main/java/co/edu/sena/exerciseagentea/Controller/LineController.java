@@ -1,121 +1,99 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-import co.edu.sena.exerciseagentea.Controller.ILineController;
-import co.edu.sena.exerciseagentea.model.Line;
-import java.util.List;
-
-
-/**
- * Fecha: 29/10/2026
- * @author Santiago Santa
- * Objetivo: controlador linea
- */
-public class LineController implements ILineController {
-    private List<Line> lineList = DataStore.getLineList();
-
-    @Override
-    public void insert(Line line) throws Exception {
-        if(line == null)
-        {
-            throw new Exception("La Línea está vacía");
-        }
-        
-        if(line.getId() == 0)
-        {
-            throw new Exception("El Id es obligatorio");
-        }
-        
-        if("".equals(line.getName()))
-        {
-            throw new Exception("El nombre es obligatorio");
-        }
-        
-        lineList.add(line);
-    }
-
-    @Override
-    public void update(Line line) throws Exception {
-        if(line == null)
-        {
-            throw new Exception("La Línea está vacía");
-        }
-        
-        if(line.getId() == 0)
-        {
-            throw new Exception("El Id es obligatorio");
-        }
-        
-        if("".equals(line.getName()))
-        {
-            throw new Exception("El nombre es obligatorio");
-        }
-        
-        //verificar existencia de la linea a actualizar
-        boolean exists = false;
-        for (int i = 0; i < lineList.size(); i++) {
-            if(lineList.get(i).getId() == line.getId())
-            {
-                lineList.set(i, line);  //actualiza
-                exists = true;
-                break;
-            }
-        }
-        
-        if(!exists)
-        {
-            throw new Exception("La línea no existe");
-        } 
-    }
-
-    @Override
-    public void delete(int id) throws Exception {
-        if(id == 0)
-        {
-            throw new Exception("El id es obligatorio");
-        }
-        
-        //verificar existencia de la linea a eliminar
-        boolean exists = false;
-        for (int i = 0; i < lineList.size(); i++) {
-            if(lineList.get(i).getId() == id)
-            {
-                lineList.remove(i);  //elimina
-                exists = true;
-                break;
-            }
-        }
-        
-        if(!exists)
-        {
-            throw new Exception("La línea no existe");
-        } 
-    }
-
-    @Override
-    public Line find(int id) throws Exception {
-        if(id == 0)
-        {
-            throw new Exception("El id es obligatorio");
-        }
-        
-        Line line = null;
-        for (Line l : lineList) {
-            if(l.getId() == id)
-            {
-                line = l;
-                break;
-            }
-        } 
-        
-        return line;
-    }
-
-    @Override
-    public List<Line> findAll() throws Exception {
-        return lineList;
-    }
-    
-}
+///*
+// * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+// * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+// */
+//package co.edu.sena.exerciseagentea.controller;
+//
+//
+//import co.edu.sena.exerciseagentea.model.Line;
+//import co.edu.sena.exerciseagentea.persistence.LineFacade;
+//import java.util.List;
+//
+///**
+// * Fecha: 03/12/2026
+// * @author juangil
+// * Objetivo: controlador line
+// */
+//
+//  
+//    
+//
+//    public class LineController implements ILineController {
+//    private LineFacade lineFacade = new LineFacade();
+//    
+//
+//    @Override
+//    public void insert(Line line) throws Exception {
+//        if(line == null)
+//        {
+//            throw new Exception("La Línea está vacía");
+//        }
+//        
+//        if("".equals(line.getName()))
+//        {
+//            throw new Exception("El nombre es obligatorio");
+//        }
+//        
+//        lineFacade.create(line);
+//    }
+//
+//    public void update(Line line) throws Exception {
+//        if(line == null)
+//        {
+//            throw new Exception("La Línea está vacía");
+//        }
+//        
+//        if(line.getId() == 0)
+//        {
+//            throw new Exception("El Id es obligatorio");
+//        }
+//        
+//        if("".equals(line.getName()))
+//        {
+//            throw new Exception("El nombre es obligatorio");
+//        }
+//        
+//        //verificar existencia de la linea a actualizar
+//        Line lineExist = find(line.getId());
+//        if(lineExist == null)
+//        {
+//            throw new Exception("No existe el registro a actualizar");
+//        }
+//        
+//        lineFacade.edit(line);
+//    }
+//
+//    @Override
+//    public void delete(int id) throws Exception {
+//        if(id == 0)
+//        {
+//            throw new Exception("El id es obligatorio");
+//        }
+//        
+//        //verificar existencia de la linea a eliminar
+//        Line lineExist = find(id);
+//        if(lineExist == null)
+//        {
+//            throw new Exception("No existe el registro a eliminar");
+//        }
+//        
+//        lineFacade.remove(lineExist);
+//    }
+//
+//    @Override
+//    public Line find(int id) throws Exception {
+//        if(id == 0)
+//        {
+//            throw new Exception("El id es obligatorio");
+//        }
+//        
+//        return lineFacade.find(id);
+//    }
+//
+//    @Override
+//    public List<Line> findAll() throws Exception {
+//        return lineFacade.findAll();
+//    }
+//    
+//}
+//
